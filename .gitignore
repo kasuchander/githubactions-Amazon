@@ -1,0 +1,86 @@
+############################################
+# Terraform
+############################################
+
+# Local .terraform directories
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+
+# Exclude all .tfvars files (may contain secrets)
+*.tfvars
+*.tfvars.json
+
+# Ignore override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform lock file (optional: keep if using team workflows)
+# .terraform.lock.hcl
+
+# CLI config files
+.terraformrc
+terraform.rc
+
+############################################
+# ASP.NET Core / Razor Pages
+############################################
+
+# Build results
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ASP.NET Core specific
+appsettings.Development.json
+
+# Secrets (DO NOT COMMIT)
+appsettings.*.json
+
+# Publish output
+publish/
+wwwroot/dist/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# Entity Framework
+Migrations/
+
+############################################
+# Node (if frontend tools used)
+############################################
+node_modules/
+
+############################################
+# Misc
+############################################
+*.swp
+*.tmp
+*.bak

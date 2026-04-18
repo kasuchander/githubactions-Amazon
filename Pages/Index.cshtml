@@ -1,0 +1,123 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Mobile Store";
+
+    var mobiles = new List<dynamic>
+    {
+        new { Name = "iPhone 15", Brand = "Apple", Price = "₹79,900" },
+        new { Name = "Samsung Galaxy S24", Brand = "Samsung", Price = "₹74,999" },
+        new { Name = "OnePlus 12", Brand = "OnePlus", Price = "₹64,999" },
+        new { Name = "Redmi Note 13", Brand = "Xiaomi", Price = "₹17,999" }
+    };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background: #007BFF;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 20px;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .mobile-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .brand {
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .price {
+            color: green;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #777;
+        }
+
+     
+    </style>
+</head>
+
+<body>
+
+<header>
+    📱 Mobile Store
+</header>
+
+<div class="container">
+
+    @foreach (var mobile in mobiles)
+    {
+        <div class="card">
+            <div class="mobile-name">@mobile.Name</div>
+            <div class="brand">Brand: @mobile.Brand</div>
+            <div class="price">@mobile.Price</div>
+
+            <button>Buy Now</button>
+        </div>
+    }
+
+</div>
+
+<footer>
+    © 2026 Mobile Store
+</footer>
+
+</body>
+</html>
