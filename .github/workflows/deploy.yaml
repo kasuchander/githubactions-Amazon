@@ -1,0 +1,39 @@
+name: Terraform infra + deploy aspnet project
+on:
+    workflow_dispatch:
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            - name: Azure Login
+              uses: azure/login@v1
+              with:
+                creds: ${{ secrets.AZURE_CREDENTIALS }}
+            - name: Terraform setup
+              uses: hashicorp/setup-terraform@v3
+                          
+            - name: Terraform init
+              working-directory: terraform
+              run: terraform init
+
+            - name: Terraform apply
+              working-directory: terraform
+              run: terraform apply -auto-approve
+
+            - name: Setup .NET
+              uses: actions/setup-dotnet@v4
+              with:
+                dotnet-version: '8.0.x'
+
+            - name: Publish ASP.NET project
+              run: dotnet publish Amazon.csproj -c Release -o published --no-restore
+
+            - name: Deploy to Azure Web App
+              uses: azure/webapps-deploy@v2
+              with:
+                app-name: 'gitwebappamazon-96'
+                package:   publish
+                
