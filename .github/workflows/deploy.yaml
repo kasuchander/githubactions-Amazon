@@ -28,6 +28,9 @@ jobs:
               with:
                 dotnet-version: '8.0.x'
 
+            - name: Restore dependencies
+              run: dotnet restore Amazon.csproj
+
             - name: Publish ASP.NET project
               run: dotnet publish Amazon.csproj -c Release -o published --no-restore
 
@@ -36,4 +39,3 @@ jobs:
               with:
                 app-name: 'gitwebappamazon-96'
                 package:   publish
-                
